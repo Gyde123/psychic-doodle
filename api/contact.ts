@@ -65,7 +65,7 @@ export default async function handler(
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'Contact Form <onboarding@resend.dev>', // Will use Resend's domain initially
+        from: 'Acme <onboarding@resend.dev>', // Using Resend's test domain
         to: TO_EMAIL,
         subject: `New Contact: ${name} - ${practice || 'No Practice Name'}`,
         html: emailBody,
@@ -76,37 +76,45 @@ export default async function handler(
     if (!response.ok) {
       const errorData = await response.json();
       console.error('Resend API error:', errorData);
-      throw new Error('Failed to send email');
+      return res.status(500).json({ 
+        error: 'Failed to send email. Please try again or contact us directly.',
+        details: errorData
+      });
     }
 
     const data = await response.json();
     console.log('Email sent successfully:', data);
 
     // Send auto-reply to the user
-    await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${RESEND_API_KEY}`,
-      },
-      body: JSON.stringify({
-        from: 'Physician Revenue Group <onboarding@resend.dev>',
-        to: email,
-        subject: 'Thank You for Contacting Physician Revenue Group',
-        html: `
-          <h2>Thank You for Reaching Out!</h2>
-          <p>Dear ${name},</p>
-          <p>We've received your message and appreciate you taking the time to contact us.</p>
-          <p>One of our revenue cycle specialists will review your inquiry and get back to you within 24 hours.</p>
-          <p>In the meantime, feel free to explore our services at <a href="https://physician-revenue-boost-main-dso35f6jt-gyde123s-projects.vercel.app">our website</a>.</p>
-          <br>
-          <p>Best regards,<br>
-          <strong>Physician Revenue Group Team</strong></p>
-          <hr>
-          <p><small>This is an automated response. Please do not reply to this email.</small></p>
-        `,
-      }),
-    });
+    try {
+      await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${RESEND_API_KEY}`,
+        },
+        body: JSON.stringify({
+          from: 'Acme <onboarding@resend.dev>', // Using Resend's test domain
+          to: email,
+          subject: 'Thank You for Contacting Physician Revenue Group',
+          html: `
+            <h2>Thank You for Reaching Out!</h2>
+            <p>Dear ${name},</p>
+            <p>We've received your message and appreciate you taking the time to contact us.</p>
+            <p>One of our revenue cycle specialists will review your inquiry and get back to you within 24 hours.</p>
+            <p>In the meantime, feel free to explore our services at <a href="https://physician-revenue-boost-main-9eof07819-gyde123s-projects.vercel.app">our website</a>.</p>
+            <br>
+            <p>Best regards,<br>
+            <strong>Physician Revenue Group Team</strong></p>
+            <hr>
+            <p><small>This is an automated response. Please do not reply to this email.</small></p>
+          `,
+        }),
+      });
+    } catch (autoReplyError) {
+      // Don't fail the whole request if auto-reply fails
+      console.error('Auto-reply failed:', autoReplyError);
+    }
 
     return res.status(200).json({ 
       success: true,
