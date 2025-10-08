@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563A3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e4d8b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#bg)"/>
+  
+  <!-- Large Medical Cross (WHITE - highly visible) -->
+  <g fill="white">
+    <rect x="43" y="15" width="14" height="40" rx="3"/>
+    <rect x="25" y="33" width="50" height="14" rx="3"/>
+  </g>
+  
+  <!-- Dollar Sign $ with teal accent -->
+  <g fill="#00BFA6" stroke="#00BFA6">
+    <line x1="50" y1="60" x2="50" y2="56" stroke-width="4" stroke-linecap="round"/>
+    <line x1="50" y1="87" x2="50" y2="83" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 38 66 Q 38 63 42 63 L 58 63 Q 62 63 62 66 Q 62 69 58 70 L 42 73 Q 38 73 38 76 Q 38 80 42 81 L 58 81 Q 62 81 62 78" 
+          stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+
