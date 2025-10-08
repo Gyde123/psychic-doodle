@@ -13,8 +13,8 @@ import {
   FileCheck,
   Clock,
 } from "lucide-react";
-import lineArtBilling from "@/assets/line-art-billing.svg";
-import lineArtCoding from "@/assets/line-art-coding.svg";
+import lineArtBilling from "@/assets/line-art-billing.png";
+import lineArtCoding from "@/assets/line-art-coding.png";
 
 const Services = () => {
   const services = [

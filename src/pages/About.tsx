@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Target, Eye, Award, Users, TrendingUp, Shield } from "lucide-react";
-import lineArtTeam from "@/assets/line-art-team.svg";
-import lineArtTechnology from "@/assets/line-art-technology.svg";
+import lineArtTeam from "@/assets/line-art-team.png";
+import lineArtTechnology from "@/assets/line-art-technology.png";
 
 const About = () => {
   return (

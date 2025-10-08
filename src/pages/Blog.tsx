@@ -5,7 +5,7 @@ import { Calendar, Clock, User } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { blogPosts } from "@/data/blogData";
-import lineArtBlog from "@/assets/line-art-blog.svg";
+import lineArtBlog from "@/assets/line-art-blog.png";
 
 const Blog = () => {
   return (
